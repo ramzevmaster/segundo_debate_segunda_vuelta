@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Debate Presidencial Perú 2026 | Keiko Fujimori vs Roberto Sánchez | Análisis completo</title>
+    <!-- Bootstrap 5 CSS + Icons + Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            background-color: #f4f7fc;
+            overflow-x: hidden;
+        }
+        /* Sidebar ejecutivo oscuro */
+        .sidebar {
+            background: linear-gradient(180deg, #0b2b3b 0%, #0a1c2a 100%);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 2px 0 12px rgba(0,0,0,0.08);
+            z-index: 1050;
+        }
+        .sidebar .nav-link {
+            color: #e0eef5;
+            border-radius: 12px;
+            margin: 6px 12px;
+            padding: 12px 16px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background-color: #1e6f5c;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transform: translateX(4px);
+        }
+        .sidebar .nav-link i {
+            margin-right: 12px;
+            font-size: 1.25rem;
+            width: 28px;
+            text-align: center;
+        }
+        .brand {
+            padding: 24px 16px 16px 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            margin-bottom: 16px;
+        }
+        .brand h3 {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.3px;
+        }
+        .brand p {
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+        .main-content {
+            transition: margin-left 0.3s;
+            background: #f4f7fc;
+            min-height: 100vh;
+            width: 100%;
+        }
+        .card-ejecutivo {
+            border: none;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            background: white;
+            margin-bottom: 24px;
+        }
+        .card-ejecutivo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+        }
+        .badge-winner {
+            background-color: #1e6f5c;
+            color: white;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+        }
+        .badge-keiko {
+            background-color: #d42e12;
+            color: white;
+        }
+        .badge-sanchez {
+            background-color: #2c7a4a;
+            color: white;
+        }
+        .topic-header {
+            background: #f8fafd;
+            border-radius: 20px;
+            padding: 0.6rem 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e9edf2;
+        }
+        .sidebar-toggle-btn {
+            background: #0b2b3b;
+            border: none;
+            color: white;
+            border-radius: 12px;
+            padding: 8px 16px;
+            font-weight: 500;
+        }
+        .mobile-header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .hero-stats {
+            background: linear-gradient(135deg, #0a2e3f 0%, #134b5e 100%);
+            border-radius: 32px;
+            color: white;
+        }
+        .scroll-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #0b2b3b;
+            color: white;
+            border-radius: 40px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1060;
+        }
+        /* Responsive */
+        @media (min-width: 769px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 280px;
+                height: 100vh;
+                overflow-y: auto;
+            }
+            .main-content {
+                margin-left: 280px !important;
+                width: calc(100% - 280px);
+            }
+            .mobile-header {
+                display: none !important;
+            }
+            .container-fluid.px-4.py-3 {
+                display: none !important;
+            }
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                width: 280px;
+                height: 100%;
+                left: -280px;
+                top: 0;
+                z-index: 1100;
+                overflow-y: auto;
+            }
+            .sidebar.show {
+                left: 0;
+            }
+            .main-content {
+                margin-left: 0 !important;
+                width: 100%;
+            }
+            .brand h3 {
+                font-size: 1.2rem;
+            }
+            .mobile-header {
+                display: block;
+            }
+            .desktop-only-header {
+                display: none;
+            }
+        }
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1040;
+            display: none;
+        }
+        .sidebar-overlay.show {
+            display: block;
+        }
+        footer {
+            font-size: 0.8rem;
+            border-top: 1px solid #dee2e6;
+        }
+        .porcentaje-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(#2c7a4a 0% 58%, #d42e12 58% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            background-color: #e9ecef;
+        }
+        .porcentaje-inner {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.8rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebarMenu">
+    <div class="brand">
+        <h3><i class="bi bi-chat-square-text-fill"></i> Debate 2026</h3>
+        <p>Análisis experto · Segunda Vuelta</p>
+    </div>
+    <nav class="nav flex-column">
+        <a class="nav-link" href="#inicio" data-navlink><i class="bi bi-house-door-fill"></i> Panel General</a>
+        <a class="nav-link" href="#seguridad" data-navlink><i class="bi bi-shield-lock-fill"></i> Seguridad Ciudadana</a>
+        <a class="nav-link" href="#estado" data-navlink><i class="bi bi-bank2"></i> Estado y DDHH</a>
+        <a class="nav-link" href="#educacion" data-navlink><i class="bi bi-book-half"></i> Educación y Salud</a>
+        <a class="nav-link" href="#economia" data-navlink><i class="bi bi-graph-up"></i> Economía y Empleo</a>
+        <a class="nav-link" href="#final" data-navlink><i class="bi bi-mic"></i> Carta Blanca & Cierre</a>
+        <a class="nav-link" href="#resultados" data-navlink><i class="bi bi-trophy-fill"></i> Ganador general</a>
+    </nav>
+    <div class="mt-auto p-3 small text-white-50">
+        <i class="bi bi-info-circle"></i> Basado en transcripción oficial<br> JNE · 31 de mayo 2026
+    </div>
+</div>
+
+<!-- Main content -->
+<div class="main-content" id="mainContent">
+    <div class="mobile-header py-3 px-4 shadow-sm sticky-top" style="z-index: 1020;">
+        <div class="d-flex align-items-center justify-content-between">
+            <button class="btn sidebar-toggle-btn" type="button" id="sidebarToggle">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+            <h6 class="m-0 fw-semibold"><i class="bi bi-mic-fill text-success"></i> Debate Presidencial Perú 2026</h6>
+            <div style="width: 40px;"></div>
+        </div>
+    </div>
+
+    <div class="container px-4 py-4">
+        <!-- SECCIÓN INICIO -->
+        <section id="inicio">
+            <div class="hero-stats p-4 mb-5">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1 class="fw-bold display-6">Keiko Fujimori vs Roberto Sánchez</h1>
+                        <p class="lead">Debate presidencial - Segunda vuelta 2026</p>
+                        <p>Análisis exhaustivo desde la ciencia política: estilo, propuestas, momentos clave y desempeño frente al 26% de indecisos. Organizado por el Jurado Nacional de Elecciones el 31 de mayo de 2026.</p>
+                        <div class="mt-3 d-flex gap-3 flex-wrap">
+                            <div><i class="bi bi-people"></i> 4 bloques temáticos</div>
+                            <div><i class="bi bi-chat-dots"></i> Preguntas ciudadanas</div>
+                            <div><i class="bi bi-trophy"></i> Veredicto final con porcentaje</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <i class="bi bi-chat-dots-fill" style="font-size: 5rem; opacity: 0.8;"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bloque 1: Seguridad Ciudadana -->
+        <section id="seguridad" class="mb-5">
+            <div class="topic-header d-flex justify-content-between align-items-center flex-wrap">
+                <h2 class="h4 fw-bold mb-0"><i class="bi bi-shield-lock-fill me-2"></i> Seguridad Ciudadana</h2>
+                <span class="badge-winner bg-success"><i class="bi bi-trophy"></i> Ganador: Roberto Sánchez</span>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card-ejecutivo p-3 h-100">
+                        <div class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-flag-fill" style="color:#d42e12;"></i> <strong class="fs-5">Keiko Fujimori (FP)</strong></div>
+                        <p><strong>Propuestas:</strong> Plan de pacificación nacional, militares en buses, unidades de flagrancia, expulsión de migrantes delincuentes, inteligencia policial. Reforzó el discurso "orden vs caos".</p>
+                        <p><strong>Debilidades:</strong> Evitó responder sobre leyes procrimen y no pudo explicar cómo financiar las medidas. Lectura excesiva de apuntes, falta de espontaneidad.</p>
+                        <div class="mt-2 text-secondary"><i class="bi bi-chat-quote"></i> “Orden o caos. Estas son las dos opciones.”</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card-ejecutivo p-3 h-100">
+                        <div class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-flag-fill" style="color:#2c7a4a;"></i> <strong class="fs-5">Roberto Sánchez (JP)</strong></div>
+                        <p><strong>Propuestas:</strong> Derogar leyes procrimen, limpiar la Policía Nacional, crear policía de investigaciones, aumentar sueldo y deuda social al 2%, usar fuerzas armadas excepcionalmente.</p>
+                        <p><strong>Fortalezas:</strong> Retó directa a Keiko: “¿Está dispuesta a derogar las leyes procrimen?”. Vinculó la inseguridad con la “mafia congresal” y el blindaje fujimorista. Mostró mayor pasión y conexión.</p>
+                        <div class="mt-2 text-secondary"><i class="bi bi-chat-quote"></i> “La señora del caos con K. Ustedes han creado las leyes procrimen.”</div>
+                    </div>
+                </div>
+            </div>
+            <div class="alert alert-light mt-3 border-start border-4 border-success"><strong>🔍 Análisis político:</strong> Sánchez logró instalar el debate sobre la responsabilidad legislativa de Fuerza Popular en la crisis de seguridad, mientras Keiko se mantuvo en generalidades. Los indecisos percibieron mayor firmeza en Sánchez. <strong>Gana Sánchez</strong>.</div>
+        </section>
+
+        <!-- Bloque 2: Fortalecimiento del Estado democrático y DDHH -->
+        <section id="estado" class="mb-5">
+            <div class="topic-header d-flex justify-content-between align-items-center flex-wrap">
+                <h2 class="h4 fw-bold mb-0"><i class="bi bi-bank2 me-2"></i> Estado democrático y DDHH</h2>
+                <span class="badge-winner bg-success">Ganador: Roberto Sánchez</span>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card-ejecutivo p-3 h-100">
+                        <div class="fw-bold">🔴 Keiko Fujimori</div>
+                        <p>Desvió el debate hacia obras públicas (agua, títulos de propiedad, carreteras). Evadió hablar de violaciones a DDHH durante el gobierno de su padre y los 50 asesinatos en protestas (2022-2023). Su discurso se centró en “presencia del Estado” pero sin asumir responsabilidades.</p>
+                        <p><span class="badge bg-secondary">Punto débil</span> “Los derechos humanos también se defienden mirando al futuro” – intento fallido de esquivar el pasado.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card-ejecutivo p-3 h-100">
+                        <div class="fw-bold">🟢 Roberto Sánchez</div>
+                        <p>Denunció el “gobierno parlamentario” de Fuerza Popular, la eliminación del referéndum y el control del Tribunal Constitucional. Recordó los muertos del sur y exigió justicia. Planteó fortalecer el sistema interamericano y la Comisión de la Verdad.</p>
+                        <p><span class="badge bg-success">Acierto</span> “¿De qué democracia habla si hasta hoy no hay justicia para los 56 asesinados?”</p>
+                    </div>
+                </div>
+            </div>
+            <div class="alert alert-light border-start border-4 border-success">✅ Sánchez dominó el eje moral y político, Keiko no pudo desmarcarse de las críticas por derechos humanos. <strong>Victoria clara de Sánchez</strong>.</div>
+        </section>
+
+        <!-- Bloque 3: Educación y Salud -->
+        <section id="educacion" class="mb-5">
+            <div class="topic-header d-flex justify-content-between">
+                <h2 class="h4 fw-bold"><i class="bi bi-book-half me-2"></i> Educación y Salud</h2>
+                <span class="badge-winner bg-success">Ganador: Roberto Sánchez</span>
+            </div>
+            <div class="row">
+                <div class="col-md-6"><div class="card-ejecutivo p-3 h-100"><strong>🔵 Keiko Fujimori</strong><p>Propuestas: telemedicina, kits escolares, recuperar Qali Warma, bono de S/500 a madres, defensa de la Derrama Magisterial. Crítica a la “fórmula Castillo-Sánchez”. Sin embargo, no respondió al recorte de becas y al aumento del presupuesto del Congreso.</p></div></div>
+                <div class="col-md-6"><div class="card-ejecutivo p-3 h-100"><strong>🟢 Roberto Sánchez</strong><p>Planteó 6% del PIB para educación, derecho universal al ingreso universitario, psicólogo por colegio, duplicar centros de salud mental comunitaria. Criticó a Keiko por negar becas mientras su bancada se aumentaba el presupuesto. Mostró coherencia con su perfil de “hijo de la educación pública”.</p></div></div>
+            </div>
+            <div class="alert alert-light border-start border-4 border-success"><strong>🏥 Análisis:</strong> Sánchez conectó mejor con la audiencia al hablar de su propia experiencia y al denunciar la hipocresía del presupuesto. Keiko fue más técnica pero fría. <strong>Triunfo de Sánchez</strong>.</div>
+        </section>
+
+        <!-- Bloque 4: Economía, Empleo y Pobreza -->
+        <section id="economia" class="mb-5">
+            <div class="topic-header d-flex justify-content-between">
+                <h2 class="h4 fw-bold"><i class="bi bi-graph-up me-2"></i> Economía, Empleo y Pobreza</h2>
+                <span class="badge-keiko badge bg-danger">Ganador: Keiko Fujimori</span>
+            </div>
+            <div class="row">
+                <div class="col-md-6"><div class="card-ejecutivo p-3 h-100"><strong>🔴 Keiko Fujimori</strong><p>Defendió la estabilidad macroeconómica, la autonomía del BCR, tributación cero para MIPEs los primeros 3 años, reactivación de grandes proyectos (Majes Siguas II, carretera central, líneas de metro). Atacó a Sánchez por “querer destruir el empleo” y prohibir agroexportaciones.</p></div></div>
+                <div class="col-md-6"><div class="card-ejecutivo p-3 h-100"><strong>🟢 Roberto Sánchez</strong><p>Propuso subir la RMV a S/1814, fondo de S/15 mil millones para créditos a MIPEs, reforma tributaria para captar evasión (9% del PIB), industrialización. Sin embargo, no detalló cómo financiar el aumento del salario mínimo. Keiko aprovechó para tacharlo de “improvisado”.</p></div></div>
+            </div>
+            <div class="alert alert-light border-start border-4 border-danger"><strong>📊 Veredicto:</strong> Keiko fue más sólida en cifras y realismo fiscal, mientras Sánchez sonó populista. El electorado moderado y empresarial se inclinó por la propuesta de orden de Fujimori. <strong>Gana Keiko Fujimori</strong>.</div>
+        </section>
+
+        <!-- Carta Blanca y palabras finales -->
+        <section id="final" class="mb-5">
+            <div class="topic-header">
+                <h2 class="h4 fw-bold"><i class="bi bi-mic me-2"></i> Carta Blanca y cierre</h2>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card-ejecutivo p-3">
+                        <strong>Keiko Fujimori</strong>
+                        <p>Reconoció errores pasados, pidió la oportunidad de gobernar para “ordenar el país”. Apeló a la reconciliación y a la fe (“Mamita de Chapi”). Buscó moderación y perdón, pero sin mencionar casos concretos de corrupción o violencia.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card-ejecutivo p-3">
+                        <strong>Roberto Sánchez</strong>
+                        <p>Llamó a “recuperar la patria” y movilizar a las fuerzas patrióticas. Se presentó como el héroe de abajo, trabajador y honesto. Su cierre fue más emotivo y confrontacional (“No le fallaré a los pobres”).</p>
+                    </div>
+                </div>
+            </div>
+            <div class="alert alert-light mt-3 border-start border-4 border-secondary">🎤 Ambos cumplieron, pero Sánchez logró un cierre más energizante. Keiko fue más institucional pero genérica.</div>
+        </section>
+
+        <!-- RESULTADOS FINALES -->
+        <section id="resultados" class="my-5 pt-3">
+            <div class="card-ejecutivo p-4 bg-white shadow">
+                <h3 class="fw-bold mb-4"><i class="bi bi-trophy-fill text-warning"></i> Juicio final: ¿Quién ganó el debate?</h3>
+                <div class="row text-center mb-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="porcentaje-circle mx-auto">
+                            <div class="porcentaje-inner">58%</div>
+                        </div>
+                        <p class="fw-bold mt-2 fs-4" style="color:#2c7a4a;">Roberto Sánchez</p>
+                        <p>Mayor conexión emocional, dominio de la agenda y capacidad de réplica. Aprovechó el flanco de derechos humanos y leyes procrimen.</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="porcentaje-circle mx-auto" style="background: conic-gradient(#d42e12 0% 42%, #e9ecef 42% 100%);">
+                            <div class="porcentaje-inner">42%</div>
+                        </div>
+                        <p class="fw-bold mt-2 fs-4" style="color:#d42e12;">Keiko Fujimori</p>
+                        <p>Firme en economía, pero lectura excesiva y evasión de temas incómodos. Perdió oportunidad de mostrar renovación.</p>
+                    </div>
+                </div>
+                <hr>
+                <div class="mt-4">
+                    <h5>🏅 Análisis politológico</h5>
+                    <p><strong>Roberto Sánchez (58%)</strong> ganó el debate porque logró instalar los temas que dañan a Fuerza Popular (leyes procrimen, muertos en protestas, blindaje a Dina Boluarte) y mostró autenticidad frente al electorado indeciso (26%). Su estilo agresivo pero controlado resonó en el antifujimorismo y en sectores populares cansados del statu quo. Sin embargo, sus propuestas económicas son frágiles y fueron explotadas por Keiko.</p>
+                    <p><strong>Keiko Fujimori (42%)</strong> defendió su núcleo duro (orden, seguridad, crecimiento económico) y fue técnica en economía, pero su lectura continua y su incapacidad para responder a los ataques sobre derechos humanos le restaron frescura. No logró desmarcarse del pasado ni generar empatía entre los indecisos. Su mejor momento fue el bloque económico.</p>
+                    <p class="mt-3 fst-italic">El debate probablemente movilizará al voto antifujimorista, pero no define la elección. La brecha es moderada; la segunda vuelta sigue siendo reñida.</p>
+                </div>
+                <div class="mt-4 row g-3">
+                    <div class="col-md-6">
+                        <div class="bg-light p-3 rounded">
+                            <i class="bi bi-star-fill text-warning"></i> <strong>Mejor desempeño individual:</strong> Roberto Sánchez por su capacidad de réplica y cambio de eje en seguridad y DDHH.
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="bg-light p-3 rounded">
+                            <i class="bi bi-chat-dots-fill text-primary"></i> <strong>Momento clave:</strong> Sánchez retando a Keiko: “¿Está dispuesta a derogar las leyes procrimen?”. Keiko no respondió.
+                        </div>
+                    </div>
+                </div>
+                <div class="alert alert-dark mt-4"><i class="bi bi-info-circle"></i> <strong>Conclusión:</strong> El debate favoreció a Sánchez en comunicación política y ofensiva ética, pero Keiko mantuvo su base con un mensaje de estabilidad. Los indecisos aún dudan, pero Sánchez parece haber inclinado ligeramente la balanza.</div>
+            </div>
+        </section>
+
+        <footer class="py-4 text-center text-muted mt-5">
+            <p>© Análisis independiente basado en la transcripción oficial del debate presidencial del 31 de mayo de 2026 – JNE. Elaborado por experto en ciencia política.</p>
+        </footer>
+    </div>
+    <div class="scroll-to-top" id="scrollTop"><i class="bi bi-arrow-up-short fs-3"></i></div>
+</div>
+
+<script>
+    // Toggle sidebar en móvil
+    const toggleBtn = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebarMenu');
+    const overlay = document.getElementById('sidebarOverlay');
+    
+    if(toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('show');
+            overlay.classList.toggle('show');
+        });
+    }
+    
+    if(overlay) {
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('show');
+            overlay.classList.remove('show');
+        });
+    }
+    
+    const navLinks = document.querySelectorAll('[data-navlink]');
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            if(window.innerWidth < 769) {
+                sidebar.classList.remove('show');
+                if(overlay) overlay.classList.remove('show');
+            }
+            const targetId = link.getAttribute('href');
+            if(targetId && targetId !== '#') {
+                e.preventDefault();
+                const element = document.querySelector(targetId);
+                if(element) {
+                    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+    
+    const scrollBtn = document.getElementById('scrollTop');
+    if(scrollBtn) {
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+    
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        const scrollPos = window.scrollY + 120;
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.offsetHeight;
+            if(scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            const href = link.getAttribute('href').substring(1);
+            if(href === current) link.classList.add('active');
+        });
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
